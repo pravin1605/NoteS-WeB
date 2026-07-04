@@ -1,0 +1,23 @@
+.darkBtn{
+
+    border:none;
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    background:#334155;
+
+    color:white;
+
+    transition:0.3s;
+}
+
+.darkBtn:hover{
+    background:#475569;
+}

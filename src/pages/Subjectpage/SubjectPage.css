@@ -1,0 +1,240 @@
+/* ─── Page container ──────────────────────────────── */
+.subjectContainer {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 0 64px;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Header ──────────────────────────────────────── */
+.subjectHeader {
+    margin-bottom: 40px;
+}
+
+.subjectHeaderMeta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+.subjectHeaderIcon {
+    font-size: 3rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent, #6366f1) 60%, transparent));
+}
+
+.subjectTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.subjectTopicCount {
+    font-size: 12.5px;
+    font-family: 'Courier New', monospace;
+    color: #475569;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+}
+
+.subjectAccentLine {
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--accent, #6366f1),
+        color-mix(in srgb, var(--accent, #6366f1) 40%, transparent) 70%,
+        transparent
+    );
+    border-radius: 2px;
+}
+
+/* ─── Grid ────────────────────────────────────────── */
+.topicGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+/* ─── Topic link ──────────────────────────────────── */
+.topicLink {
+    text-decoration: none;
+    display: block;
+    outline: none;
+}
+.topicLink:focus-visible .topicCard {
+    box-shadow:
+        0 0 0 3px var(--accent, #6366f1),
+        0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Topic card ──────────────────────────────────── */
+.topicCard {
+    position: relative;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 22px 20px 18px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    transition:
+        transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.26s ease,
+        border-color 0.26s ease;
+}
+
+.topicCard:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--accent, #6366f1) 45%, transparent);
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--accent, #6366f1) 25%, transparent),
+        0 14px 32px rgba(0, 0, 0, 0.38),
+        0 0 30px color-mix(in srgb, var(--accent, #6366f1) 10%, transparent);
+}
+
+/* ─── Shimmer sweep ───────────────────────────────── */
+.topicCardShimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 0%,
+        color-mix(in srgb, var(--accent, #6366f1) 7%, transparent) 50%,
+        transparent 100%
+    );
+    transform: translateX(-100%);
+    pointer-events: none;
+    border-radius: inherit;
+}
+.topicCard:hover .topicCardShimmer {
+    transform: translateX(100%);
+    transition: transform 0.5s ease;
+}
+
+/* ─── Index number ────────────────────────────────── */
+.topicIndex {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--accent, #6366f1) 70%, transparent);
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+/* ─── Title ───────────────────────────────────────── */
+.topicTitle {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+    line-height: 1.45;
+    transition: color 0.2s;
+    flex: 1;
+}
+.topicCard:hover .topicTitle {
+    color: #f1f5f9;
+}
+
+/* ─── Arrow ───────────────────────────────────────── */
+.topicArrow {
+    font-size: 14px;
+    color: #1e293b;
+    align-self: flex-end;
+    transition: color 0.2s, transform 0.22s;
+}
+.topicCard:hover .topicArrow {
+    color: var(--accent, #6366f1);
+    transform: translateX(4px);
+}
+
+/* ─── Not found ───────────────────────────────────── */
+.notFound {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    gap: 12px;
+    text-align: center;
+    color: #64748b;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.notFound span {
+    font-size: 3rem;
+}
+.notFound h2 {
+    font-size: 1.4rem;
+    color: #94a3b8;
+}
+.notFound p {
+    font-size: 14px;
+}
+
+/* ─── Light mode ──────────────────────────────────── */
+body:not(.dark) .subjectTitle {
+    color: #1e293b;
+}
+body:not(.dark) .subjectTopicCount {
+    color: #94a3b8;
+}
+body:not(.dark) .topicCard {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.07);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+body:not(.dark) .topicCard:hover {
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--accent, #6366f1) 25%, transparent),
+        0 10px 24px rgba(0, 0, 0, 0.12);
+}
+body:not(.dark) .topicTitle {
+    color: #334155;
+}
+body:not(.dark) .topicCard:hover .topicTitle {
+    color: #0f172a;
+}
+body:not(.dark) .topicArrow {
+    color: #e2e8f0;
+}
+
+/* ─── Mobile ──────────────────────────────────────── */
+@media (max-width: 600px) {
+    .subjectContainer {
+        width: 94%;
+        padding: 32px 0 48px;
+    }
+    .subjectTitle {
+        font-size: 1.5rem;
+    }
+    .subjectHeaderIcon {
+        font-size: 2.2rem;
+    }
+    .topicGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .topicGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Reduced motion ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .topicCard,
+    .topicArrow,
+    .topicCardShimmer {
+        transition: none;
+    }
+    .topicCard:hover {
+        transform: none;
+    }
+}

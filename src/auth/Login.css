@@ -1,0 +1,372 @@
+/* ─── Reset ─────────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ─── Page ───────────────────────────────────────── */
+.loginPage {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #060b18;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Background glow orbs ───────────────────────── */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+}
+.orb1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #6366f155, transparent 70%);
+    top: -120px;
+    left: -120px;
+}
+.orb2 {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #22d3ee33, transparent 70%);
+    bottom: -100px;
+    right: -80px;
+}
+
+/* ─── Floating tech tags ─────────────────────────── */
+.bgTags {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.bgTag {
+    position: absolute;
+    left: var(--left);
+    bottom: -40px;
+    font-size: var(--size);
+    font-family: 'Courier New', monospace;
+    color: #6366f144;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    animation: floatUp var(--duration) var(--delay) infinite linear;
+    white-space: nowrap;
+    user-select: none;
+}
+@keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-4deg);  opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-110vh) rotate(6deg); opacity: 0; }
+}
+
+/* ─── Card ───────────────────────────────────────── */
+.glassCard {
+    position: relative;
+    z-index: 1;
+    width: 440px;
+    padding: 44px 48px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow:
+        0 0 0 1px rgba(99, 102, 241, 0.12),
+        0 24px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+/* ─── Logo area ──────────────────────────────────── */
+.logoArea {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+.logoIcon {
+    font-size: 36px;
+    line-height: 1;
+    filter: drop-shadow(0 0 12px #6366f1aa);
+}
+.logoText h1 {
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(120deg, #e2e8ff, #a5b4fc, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.3px;
+}
+.subtitle {
+    font-size: 12.5px;
+    color: #64748b;
+    margin-top: 2px;
+    letter-spacing: 0.03em;
+}
+
+/* ─── Divider ─────────────────────────────────────── */
+.divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(99,102,241,0.35), transparent);
+    margin-bottom: 28px;
+}
+
+/* ─── Input group ─────────────────────────────────── */
+.inputGroup {
+    margin-bottom: 20px;
+}
+.inputGroup label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+}
+.labelIcon {
+    font-size: 14px;
+}
+
+/* ─── Input wrap + input ──────────────────────────── */
+.inputWrap {
+    position: relative;
+}
+.inputWrap input {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 12px;
+    color: #f1f5f9;
+    font-size: 14.5px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    font-family: inherit;
+}
+.inputWrap input::placeholder {
+    color: #475569;
+}
+.inputWrap input:focus {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.08);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+/* ─── Password box ────────────────────────────────── */
+.passwordBox input {
+    padding-right: 48px;
+}
+.eyeBtn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    color: #64748b;
+    transition: color 0.2s;
+    padding: 0;
+}
+.eyeBtn:hover {
+    color: #a5b4fc;
+}
+
+/* ─── Remember row ────────────────────────────────── */
+.rememberRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+.rememberLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+    cursor: pointer;
+    user-select: none;
+}
+.rememberLabel input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #6366f1;
+    cursor: pointer;
+}
+.forgotBtn {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: #a5b4fc;
+    cursor: pointer;
+    transition: color 0.2s;
+    font-family: inherit;
+    padding: 0;
+}
+.forgotBtn:hover {
+    color: #c7d2fe;
+    text-decoration: underline;
+}
+
+/* ─── Error box ───────────────────────────────────── */
+.errorBox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.30);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    color: #fca5a5;
+    margin-bottom: 18px;
+    animation: shake 0.35s ease;
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-6px); }
+    75%       { transform: translateX(6px); }
+}
+
+/* ─── Login button ────────────────────────────────── */
+.loginBtn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.loginBtn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #818cf8, #22d3ee);
+    opacity: 0;
+    transition: opacity 0.35s;
+}
+.loginBtn:hover:not(:disabled)::after {
+    opacity: 1;
+}
+.loginBtn span {
+    position: relative;
+    z-index: 1;
+}
+.btnArrow {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    transition: transform 0.25s;
+}
+.loginBtn:hover:not(:disabled) .btnArrow {
+    transform: translateX(4px);
+}
+.loginBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.4);
+}
+.loginBtn:active:not(:disabled) {
+    transform: translateY(0);
+}
+.loginBtn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+.loginBtn.loading {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+}
+
+/* ─── Spinner ─────────────────────────────────────── */
+.spinnerWrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ─── Footer tags ─────────────────────────────────── */
+.footerTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.footerTag {
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+    color: #475569;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    transition: color 0.2s, border-color 0.2s;
+}
+.footerTag:hover {
+    color: #a5b4fc;
+    border-color: rgba(99, 102, 241, 0.35);
+}
+
+/* ─── Mobile ──────────────────────────────────────── */
+@media (max-width: 600px) {
+    .glassCard {
+        width: 92%;
+        padding: 32px 28px;
+    }
+    .logoText h1 {
+        font-size: 19px;
+    }
+}
+
+/* ─── Reduced motion ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .bgTag { animation: none; }
+    .glassCard { animation: none; }
+    .spinner { animation: none; }
+}
