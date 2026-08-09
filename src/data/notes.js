@@ -133,7 +133,7 @@ export const subjects = [
   icon: "🌐",
   topics: [
     { title: "Servlet Notes", file: "/servlet/part_01.html" },
-    { title: "Introduction", file: "/servlet/part_02.html" },
+    // { title: "Introduction", file: "/servlet/part_02.html" },
     { title: "Request & Response", file: "/servlet/part_03.html" },
     { title: "Servlet Container & Life Cycle", file: "/servlet/part_04.html" },
     { title: "Ways to Create a Servlet", file: "/servlet/part_05.html" },
@@ -160,8 +160,8 @@ export const subjects = [
     { title: "XML Configuration Project", file: "/spring-core/part_04.html" },
     { title: "Dependency Injection (DI)", file: "/spring-core/part_05.html" },
     { title: "Bean Life Cycle", file: "/spring-core/part_06.html" },
-    { title: "Bean Scope", file: "/spring-core/part_07.html" },
-    { title: "Spring Annotations", file: "/spring-core/part_08.html" },
+    { title: "Spring Annotations", file: "/spring-core/part_07.html" },
+    { title: "Bean Scope", file: "/spring-core/part_08.html" },
     { title: "Spring Expression Language (SpEL)", file: "/spring-core/part_09.html" }
   ]
 },
@@ -175,11 +175,11 @@ export const subjects = [
     icon: "🗄️",
     topics: [
       { title: "Introduction", file: "/jdbc/part_01_introduction.html" },
-      { title: "Statement", file: "/jdbc/part_02_Statement.html" },
-      { title: "Prepared Statement", file: "/jdbc/part_03_prepared.html" },
-      { title: "Stored Procedure", file: "/jdbc/part_04_storedProcedure.html" },
-      { title: "Exception Handling", file: "/jdbc/part_05_exception.html" },
-      { title: "HTML", file: "/jdbc/part_06.html" },
+      { title: "Insertion Of Records", file: "/jdbc/part_02_Statement.html" },
+      { title: "Statement", file: "/jdbc/part_03_prepared.html" },
+      { title: "Prepared Statement", file: "/jdbc/part_04_storedProcedure.html" },
+      { title: "Stored Procedures", file: "/jdbc/part_05_exception.html" },
+      { title: "Exception Handling", file: "/jdbc/part_06.html" },
       { title: "Connection Pool", file: "/jdbc/part_07_connectionpool.html" }
     ]
   },
@@ -199,7 +199,15 @@ export const subjects = [
       { title: "Persistence", file: "/hibernate/part_05_Persistence.html" },
       { title: "Entity Class", file: "/hibernate/part_06_entityclass.html" },
       { title: "Annotations", file: "/hibernate/part_07_Annotation.html" },
-      { title: "Caching", file: "/hibernate/part_08_caching.html" }
+      { title: "Caching", file: "/hibernate/part_08_caching.html" },
+      { title: "HQL", file: "/hibernate/part_09_Hibernate_jpa_crud.html" },
+      { title: "Criteria API", file: "/hibernate/part_10_Hibernate_structure.html" },
+      { title: "1 to 1", file: "/hibernate/part_11_1_to_1.html" },
+      { title: "1 to m Mapping", file: "/hibernate/part_12_1_to_m.html" },
+      { title: "m to 1", file: "/hibernate/part_13_Hibernate_M_1.html" },
+      { title: "m to m", file: "/hibernate/part_14_Hibernate_M_M.html" },
+      { title: "Bidirectional 1 to 1", file: "/hibernate/part_15_bi_1_to_1.html" },
+
     ]
   },
 
