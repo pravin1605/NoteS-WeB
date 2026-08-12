@@ -393,27 +393,43 @@ export const subjects = [
   // ===========================
   // SPRING MVC
   // ===========================
-  {
+  // {
+  //   id: 9,
+  //   name: "Spring MVC",
+  //   icon: "🌿",
+  //   topics: Array.from({ length: 15 }, (_, i) => ({
+  //     title: `part_${String(i + 1).padStart(2, "0")}`,
+  //     file: `/spring-mvc/part_${String(i + 1).padStart(2, "0")}.html`
+  //   }))
+  // },
+
+    {
     id: 9,
     name: "Spring MVC",
     icon: "🌿",
-    topics: Array.from({ length: 15 }, (_, i) => ({
-      title: `part_${String(i + 1).padStart(2, "0")}`,
-      file: `/spring-mvc/part_${String(i + 1).padStart(2, "0")}.html`
-    }))
-  },
+    topics: [
+      { title: "Introduction", file: "/spring-mvc/mvc_01.html" },
+      { title: "DispatcherServlet", file: "/spring-mvc/mvc_02.html" },   
+    ]
+    } ,
 
   // ===========================
   // SPRING BOOT
   // ===========================
+  
   {
     id: 10,
     name: "Spring Boot",
-    icon: "🚀",
-    topics: Array.from({ length: 15 }, (_, i) => ({
-      title: `part_${String(i + 1).padStart(2, "0")}`,
-      file: `/spring-boot/part_${String(i + 1).padStart(2, "0")}.html`
-    }))
+    icon: "⚡",
+    topics: [
+      { title: "Introduction", file: "/spring-boot/boot_01.html" },
+      { title: "Spring Boot Starter", file: "/spring-boot/boot_02.html" },
+      { title: "Spring Boot Auto Configuration", file: "/spring-boot/boot_03.html" },
+      { title: "Spring Boot Annotations", file: "/spring-boot/boot_04.html" },
+      { title: "Spring Boot Properties", file: "/spring-boot/boot_05.html" },
+      { title: "Spring Boot Actuator", file: "/spring-boot/boot_06.html" },
+      
+    ]
   }
 
 ];
